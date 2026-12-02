@@ -15,7 +15,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SYSROOT="${AX650_SYSROOT:-$ROOT_DIR/../ax650-sysroot}"
 MIRROR="${MIRROR:-https://mirrors.cernet.edu.cn/ubuntu-ports}"
-MVS_DEB="${MVS_DEB:-/home/peocold/下载/MVS-5.1.1_aarch64_20261016.deb}"
+MVS_DEB="${MVS_DEB:-$ROOT_DIR/../MVS_aarch64.deb}"
 OPENVINO_VERSION="2024.4.0"
 OPENVINO_URL="${OPENVINO_URL:-https://storage.openvinotoolkit.org/repositories/openvino/packages/2024.4/linux/l_openvino_toolkit_ubuntu20_2024.4.0.16579.c3152d32c9c_arm64.tgz}"
 DEPS_SRC_DIR="${DEPS_SRC_DIR:-$ROOT_DIR/.deps-src}"
@@ -84,6 +84,17 @@ EOF
         : > "$SYSROOT/.deps_installed"
     fi
 fi
+
+ALT_LIBDIR="$SYSROOT/usr/lib/aarch64-linux-gnu"
+for entry in "libblas.so:blas/libblas.so" \
+             "libblas.so.3:blas/libblas.so.3" \
+             "liblapack.so:lapack/liblapack.so" \
+             "liblapack.so.3:lapack/liblapack.so.3" \
+             "libgfortran.so:libgfortran.so.5"; do
+    link="${entry%%:*}"; target="${entry##*:}"
+    [ -e "$ALT_LIBDIR/$target" ] || continue
+    ln -sfn "$target" "$ALT_LIBDIR/$link"
+done
 
 # 海康 ARM64 SDK：从板同步时已存在则不重复解包。
 if [ ! -e "$SYSROOT/opt/MVS/lib/aarch64/libMvCameraControl.so" ]; then
