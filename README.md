@@ -4,7 +4,7 @@
 目标平台：AX650N / AArch64  
 推理后端：AX_ENGINE
 
-v2.0 在 v0.1.0 基础上完成检测链路性能优化：板上实测 **42fps → 100+fps**（有目标 95~107fps、无目标 113~120fps，异步流水模式），检测精度语义不变（全部改动为等价性能变换 + NEON 加速，见`VERSION.txt`）。
+v2.0 在 v0.1.0 基础上完成检测链路性能优化：板上实测 **42fps → 100+fps**（有目标 95~105fps，无目标 113~120fps，异步流水模式），检测精度语义不变（全部改动为等价性能变换 + NEON 加速，见`VERSION.txt`）。
 
 ## 1. 部署定位
 
@@ -22,8 +22,6 @@ board/                 AX650 板端瘦身运行目录
   run.sh               完整视觉程序启动脚本
 source/                本次封版对应的源码快照
 VERSION.txt            版本和模型哈希
-VALIDATION.md          实测结果和剩余工作
-SHA256SUMS             交付文件完整性清单
 ```
 
 ## 3. 板端环境要求
@@ -50,7 +48,7 @@ git clone https://github.com/AXERA-TECH/ax650n_bsp_sdk.git
 
 3. 交叉编译（cd source）
 
-在source下执行：（**注意“/ /”中的路径要自己对应好**）
+在source下执行：（**注意星号中的路径要自己对应好**）
 ```bash
 cmake -S . -B build-ax650 \
   -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-aarch64.cmake \
