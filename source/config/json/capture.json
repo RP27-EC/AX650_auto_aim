@@ -1,0 +1,36 @@
+{
+  "debug_info": {
+    "car_data": [
+      "cd.mode",
+      "cd.yaw",
+      "cd.pitch",
+      "cd.roll",
+      "cd.v_yaw",
+      "cd.v_pitch",
+      "cd.v_x",
+      "cd.v_y",
+      "cd.my_color",
+      "blood_0",
+      "blood_1",
+      "blood_2",
+      "blood_3",
+      "blood_4",
+      "blood_5",
+      "blood_6",
+      "blood_7",
+      "cd.dune"
+    ],
+    "vision_data": [
+      "vd.mode",
+      "vd.yaw",
+      "vd.pitch",
+      "vd.is_find_target",
+      "vd.fire_cnt",
+      "vd.timing",
+      "vd.is_find_buff",
+      "vd.uix",
+      "vd.uiy",
+      "vd.detect_num"
+    ]
+  }
+}

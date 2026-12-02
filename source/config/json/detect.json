@@ -1,0 +1,28 @@
+{
+  "path": {
+    "backend": "ax_engine",
+    "axmodel": "../config/AXModel/infantry_v8n_20260726.axmodel"
+  },
+  "ax_engine": {
+    "width": 640,
+    "height": 480,
+    "score_threshold": 0.25,
+    "score_threshold_white": 0.25,
+    "nms_threshold": 0.45,
+    "strict_color_filter": true,
+    "pixel_color_filter": true,
+    "interp": 1,
+    "async_infer": 0
+  },
+  "optimizelight": {
+    "min_error_": 0.1,
+    "blue_thresh_": 100,
+    "red_thresh_": 100
+  },
+  "transform": {
+    "x_offset": 0.0,
+    "y_offset": 0.0,
+    "z_offset": 0.0
+  },
+  "mode": 1
+}

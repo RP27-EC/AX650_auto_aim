@@ -1,0 +1,27 @@
+{
+  "buff" : {
+    "single_channel" : {
+      "BLUE_GRAY_THRE_IN_HOME" : 15,
+      "BLUE_MINUS_THRE_IN_HOME" : 50,
+      "BLUE_OPEN_SIZE_IN_HOME" : 1,
+      "BLUE_DILATE_SIZE_IN_HOME" : 1,
+      "RED_GRAY_THRE_IN_HOME" : 35.0,
+      "RED_MINUS_THRE_IN_HOME" : 34.0,
+      "RED_OPEN_SIZE_IN_HOME" : 1,
+      "RED_DILATE_SIZE_IN_HOME" : 1,
+
+      "BLUE_GRAY_THRE" : 24,
+      "BLUE_MINUS_THRE" : 23,
+      "BLUE_OPEN_SIZE" : 1,
+      "BLUE_DILATE_SIZE" : 1,
+      "RED_GRAY_THRE" : 18.0,
+      "RED_MINUS_THRE" : 18.0,
+      "RED_OPEN_SIZE" : 1,
+      "RED_DILATE_SIZE" : 1
+    },
+    "bullet_pitch" : 126,
+    "bullet_yaw" : -18,
+    "lda" : 6,
+    "_w_lda" : 159.5
+  }
+}

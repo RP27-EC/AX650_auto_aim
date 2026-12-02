@@ -1,0 +1,36 @@
+version=v2.0
+release_date=2026-12-02
+target=AX650N/AArch64
+backend=AX_ENGINE
+model=infantry_v8n_20260726.axmodel
+model_sha256=89a8fefd4d9deae036d67aa89f1abc5722e478e6c68c6b570d1bf2afa9c9c800
+source_base_commit=bdd6f03507f851da4c00f89ac61ae99ff91390a3
+source_snapshot=working-tree-after-base-commit
+infantry_sha256=09afa2634f882aff435eb0ee5b73f185b80dc0a4708d8ef54e04df902a1892de
+
+changelog=v0.1.0 -> v2.0 性能优化（42fps -> 100+fps，精度语义不变）：
+
+1. 推理/预处理：
+   - letterbox 缓冲复用 + 4:3 精确匹配免画布 + 每帧分配消除
+   - 插值默认 INTER_LINEAR（detect.json ax_engine.interp，可回退 2=CUBIC）
+2. 后处理：
+   - 解码块转置（6300 候选消除 25KB 步进访存，decode 2.8ms -> 0.3ms）
+   - 像素判色大 ROI 步长采样（近距大装甲 decode 再 -2.2ms）
+3. 接收链路：
+   - 相机显式帧率（camera.hikrobot.fps=150，修复自由模式 ~25.7fps）
+   - NEON 快速去拜耳（camera.hikrobot.debayer=neon，29.2ms -> 6.9ms；qemu 逐字节验证）
+   - 像素转换缓冲复用（消除每帧 4.6MB malloc 抖动）
+4. 流水线：
+   - 异步双缓冲推理（ax_engine.async_infer=1 或 RP_ASYNC_INFER=1），
+     CPU 预处理与 NPU 重叠；调度器 x86 压力测试（2000 帧/异常路径）
+5. 精修：
+   - optimizeLight 行指针取色 + 大轮廓均匀降采样（>1024 点 -> ≤1024，语义不变）
+6. 工具与诊断：
+   - RP_PERF=1 分阶段打点（[CAMERA]/[AX_PERF]/[DETECT]）
+   - RP_PIN_CPU=1 线程绑核
+   - bench.sh 一键测速（BENCH_ASYNC=1 同步/异步对比）
+   - DEBUG.md 调试指令手册
+
+板上实测（v2.0，异步模式）：
+   有目标 95~107fps（随装甲距离），无目标 113~120fps（相机出帧上限）
+   推理链路 5.7ms（174fps 能力），接收链路 6.9ms 去拜耳（114fps 能力）
