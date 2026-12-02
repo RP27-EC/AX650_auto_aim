@@ -83,7 +83,8 @@ REFERENCE SAMPLE CHECK PASSED
 
 5. 跑一次单相机装甲板识别测试
 ```bash
-sudo bash bench.sh
+sudo bash bench.sh  # 同步测速
+sudo env RP_ASYNC_INFER=1 bash run.sh  # 异步测速（帧率更好，但会滞后一帧，即延迟9ms左右）
 ```
 
 ## 5. 红蓝目标切换
