@@ -36,12 +36,13 @@ VERSION.txt            版本和模型哈希
 ## 4. 验收
 
 ### 一、电脑端
-1. 获取ax650 bsp sdk 
+1. 获取ax650 bsp sdk、海康aarch64 sdk
 
 拉取后在项目根目录下拉取`ax650 bsp sdk`
 ```bash
 git clone https://github.com/AXERA-TECH/ax650n_bsp_sdk.git
 ```
+在海康下载中心https://www.hikrobotics.com/cn/machinevision/service/download/?module=0 下载aarch64 sdk，把deb包放在项目根目录并重命名为`MVS_aarch64.deb`
 2. 搭建sysroot
 
 运行`source/scripts`下的`make-sysroot.sh`，搭建好的sysroot将位于项目根目录下
