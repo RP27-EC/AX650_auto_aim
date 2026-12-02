@@ -68,7 +68,7 @@ cmake --build build-ax650
 
 1. 烧录上科大定制镜像
 
-2. 安装aarch海康相机sdk
+2. 安装aarch64海康相机sdk
 
 3. 拷贝部署包到板端并解压
 ```bash
