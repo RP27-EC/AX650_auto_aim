@@ -27,6 +27,7 @@ VERSION.txt            版本和模型哈希
 ## 3. 板端环境要求
 
 若只运行部署包不考虑板上修改编译-->仅需装好海康sdk
+
 若需直接在板上编译-->海康sdk+[自瞄编译依赖一键离线补全](https://github.com/RP27-EC/AX650_auto_aim/tree/bootstrap/ax650-build-deps)
 
 ## 4. 验收
