@@ -38,7 +38,8 @@ VERSION.txt            版本和模型哈希
 ```bash
 git clone https://github.com/AXERA-TECH/ax650n_bsp_sdk.git
 ```
-在[海康下载中心](https://www.hikrobotics.com/cn/machinevision/service/download/?module=0) 下载aarch64 sdk，把deb包放在项目根目录并重命名为`MVS_aarch64.deb`
+在[海康下载中心](https://www.hikrobotics.com/cn/machinevision/service/download/?module=0)下载aarch64 sdk，把deb包放在项目根目录并重命名为`MVS_aarch64.deb`
+
 2. 搭建sysroot
 
 运行`source/scripts`下的`make-sysroot.sh`，搭建好的sysroot将位于项目根目录下
@@ -67,22 +68,60 @@ cmake --build build-ax650
 
 2. 安装aarch64海康相机sdk
 
+#### 直接运行部署包
+
 3. 拷贝部署包到板端并解压
-```bash
+
+```Bash
 tar -xzf infantry-ax650-aarch64.tar.gz
 ```
+
 4. 跑冒烟测试
 
 运行`run_smoke.sh`，出现以下字段即视为成功
-```text
+
+```Plain Text
 REFERENCE SAMPLE CHECK PASSED
 ```
 
-5. 跑一次单相机装甲板识别测试
-```bash
-sudo bash bench.sh  # 同步测速
-sudo env RP_ASYNC_INFER=1 bash run.sh  # 异步测速（帧率更好，但会滞后一帧，即延迟9ms左右）
+5. 跑单相机装甲板识别测试
+
+```Bash
+# 同步模式
+sudo bash bensh.sh
+# 异步模式
+sudo env RP_ASYNC_INFER=1 bash run.sh
 ```
+
+### 全量/增量编译
+
+3. 拷贝源码与一键补全编译依赖包
+
+4. 运行补全包中的`install-ax650-deps.sh`，静待完成
+
+5. 在source运行下面的指令，静待编译完成
+```Bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DOpenVINO_DIR= \
+      /usr/local/openvino_2024.4.0/runtime/cmake
+cmake --build build -j1  # 保守建议跑j1
+```
+（增量编译实测可行，不过耗时较久，删空行或注释跑增量重编要50s左右）
+
+4. 跑冒烟测试
+
+运行`board/run_smoke.sh`，出现以下字段即视为成功
+
+```Plain Text
+REFERENCE SAMPLE CHECK PASSED
+```
+
+5. 跑单相机装甲板识别测试
+
+```Bash
+# 同步模式
+sudo bash bensh.sh
+# 异步模式
+sudo env RP_ASYNC_INFER=1 bash run.sh
 
 ## 5. 红蓝目标切换
 
