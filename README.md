@@ -101,8 +101,8 @@ sudo env RP_ASYNC_INFER=1 bash run.sh
 
 5. 在source运行下面的指令，静待编译完成
 ```Bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DOpenVINO_DIR= \
-      /usr/local/openvino_2024.4.0/runtime/cmake
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+      -DOpenVINO_DIR=/usr/local/openvino_2024.4.0/runtime/cmake
 cmake --build build -j1  # 保守建议跑j1
 ```
 （增量编译实测可行，不过耗时较久，删空行或注释跑增量重编要50s左右）
